@@ -490,7 +490,7 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const rr=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let HQ=true;try{HQ=localStorage.getItem('putasQ')!=='low';}catch(err){}
-const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});
+const R=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.25;
 R.shadowMap.enabled=HQ;R.shadowMap.type=THREE.PCFSoftShadowMap;
 function setPR(){R.setPixelRatio(Math.min(window.devicePixelRatio||1,HQ?1.75:1.15));}
 setPR();
