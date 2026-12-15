@@ -1,0 +1,36 @@
+{
+  "name": "El Putas de Aguadas",
+  "short_name": "El Putas",
+  "description": "Juego de rol de acción en 3D inspirado en la arriería antioqueña y los mitos colombianos.",
+  "lang": "es-CO",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#2a1a0f",
+  "theme_color": "#2a1a0f",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
