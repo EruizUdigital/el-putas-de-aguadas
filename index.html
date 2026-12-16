@@ -1119,7 +1119,22 @@ function completeMission(m){stat('misiones');m.done=true;const c=25*(lvl+1);P.co
   toast('¡Misión cumplida: '+m.label+'! Ganó $'+c+extra);sfx('ok');
   if(missions.every(x=>x.done)){P.bottles+=2;setTimeout(()=>toast('¡Las tres misiones listas! Bono: 2 guaros'),2600);}}
 function addBag(it){if(P.bag.length>=30){toast('El carriel está lleno: venda o bote algo');return false;}P.bag.push(it);newItems=true;$('invDot').hidden=false;return true;}
-function shoot(x,y,z,ux,uz,sp,dmg,col,r,home,pois){const m=new THREE.Mesh(G.sph,MB(col));m.scale.setScalar(r);m.position.set(x,y,z);W.add(m);shots.push({m,x,z,vx:ux*sp,vz:uz*sp,dmg,r,life:home?4.5:3.2,home:!!home,pois:pois||0});}
+const SHG={core:new THREE.IcosahedronGeometry(1,2),trail:new THREE.ConeGeometry(1,1,12,1,true).rotateX(Math.PI/2).translate(0,0,-0.5),rune:new THREE.TorusGeometry(1,0.07,6,24),rock:new THREE.DodecahedronGeometry(1,0),spike:new THREE.ConeGeometry(0.35,1,6).rotateX(Math.PI/2),shard:new THREE.TetrahedronGeometry(1,0)},SHM=new Map();
+function shMat(col,op,add){const k=col+'|'+op+'|'+add;let m=SHM.get(k);if(!m){m=new THREE.MeshBasicMaterial({color:col,transparent:op<1,opacity:op,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,depthWrite:!add&&op>=1,fog:true});SHM.set(k,m);}return m;}
+function shotVis(col,r,home,pois){const g=new THREE.Group(),c=new THREE.Color(col),hsl={};c.getHSL(hsl);const add=(geo,mat,sx,sy,sz)=>{const o=new THREE.Mesh(geo,mat);o.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);g.add(o);return o;};
+  if(hsl.s<0.45&&hsl.l<0.35){/* piedra / terrón */const st=add(SHG.rock,new THREE.MeshLambertMaterial({color:col}),r*0.9);add(SHG.shard,shMat(0x8a6a42,0.8,false),r*0.35).position.set(r*0.6,r*0.3,-r*0.5);return{g,fx:(dt)=>{st.rotation.x+=dt*9;st.rotation.y+=dt*6;}};}
+  if(hsl.l>0.8){/* espinas de hueso */const sp=add(SHG.spike,new THREE.MeshLambertMaterial({color:col}),r*0.9,r*0.9,r*3.2);add(SHG.trail,shMat(0xffffff,0.25,true),r*0.5,r*0.5,r*3);return{g,fx:(dt)=>{sp.rotation.z+=dt*14;}};}
+  const hot=c.clone().lerp(new THREE.Color(0xffffff),0.35);
+  add(SHG.core,shMat(hot.getHex(),1,false),r*0.42);
+  const aura=add(SHG.core,shMat(col,0.38,false),r*0.95);
+  const tr=add(SHG.trail,shMat(col,0.5,false),r*0.75,r*0.75,r*(home?3.2:4.2));
+  const tr2=add(SHG.trail,shMat(hot.getHex(),0.55,false),r*0.32,r*0.32,r*2.6);
+  const r1=add(SHG.rune,shMat(col,0.95,false),r*0.85);const r2=add(SHG.rune,shMat(new THREE.Color(col).multiplyScalar(0.55).getHex(),0.9,false),r*0.6);r2.rotation.x=Math.PI/2;
+  let t=Math.random()*9;
+  return{g,col,fx:(dt,s)=>{t+=dt;r1.rotation.z+=dt*7;r1.rotation.y=Math.sin(t*3)*0.6;r2.rotation.y+=dt*9;const f=1+Math.sin(t*31)*0.12+Math.sin(t*17)*0.08;aura.scale.setScalar(r*0.95*f);tr.scale.z=r*(home?3.2:4.2)*(0.85+0.3*Math.random());
+    if(home){g.position.y+=Math.sin(t*6)*0.01;}
+    if(Math.random()<dt*(pois?26:18))burst(s.x-s.vx*0.03,g.position.y+(Math.random()-0.5)*r,s.z-s.vz*0.03,1,pois?0x7dff6a:col,0.6,0.35,0.05);}};}
+function shoot(x,y,z,ux,uz,sp,dmg,col,r,home,pois){const v=shotVis(col,r,home,pois),m=v.g;m.position.set(x,y,z);m.rotation.y=Math.atan2(ux,uz);W.add(m);shots.push({m,fx:v.fx,x,z,vx:ux*sp,vz:uz*sp,dmg,r,life:home?4.5:3.2,home:!!home,pois:pois||0});}
 function ring(x,z,r,life,col,cb){const m=new THREE.Mesh(G.ring,AM(col,0.85));m.scale.setScalar(r);m.position.set(x,0.07,z);
   const f=new THREE.Mesh(G.disk,AM(col,0.32));f.position.set(x,0.06,z);f.scale.setScalar(0.01);W.add(m,f);rings.push({m,f,t:0,life,r,cb});}
 function lineTel(x,z,ang,len,w,life,col,cb){const sx=Math.sin(ang),sz=Math.cos(ang);
@@ -3072,7 +3087,7 @@ function update(dt){
   for(let i=enemies.length;i--;)if(enemies[i].dead)enemies.splice(i,1);
   for(let i=shots.length;i--;){const s=shots[i];s.life-=dt;
     if(s.home){const sp2=Math.hypot(s.vx,s.vz),cur=Math.atan2(s.vx,s.vz);let da=Math.atan2(P.x-s.x,P.z-s.z)-cur;da=Math.atan2(Math.sin(da),Math.cos(da));const nc=cur+cl(da,-dt*1.5,dt*1.5);s.vx=Math.sin(nc)*sp2;s.vz=Math.cos(nc)*sp2;}
-    s.x+=s.vx*dt;s.z+=s.vz*dt;const y=s.m.position.y;s.m.position.set(s.x,y+(1.1-y)*Math.min(1,dt*3),s.z);
+    s.x+=s.vx*dt;s.z+=s.vz*dt;const y=s.m.position.y;s.m.position.set(s.x,y+(1.1-y)*Math.min(1,dt*3),s.z);s.m.rotation.y=Math.atan2(s.vx,s.vz);if(s.fx)s.fx(dt,s);
     if(Math.hypot(s.x-P.x,s.z-P.z)<s.r+0.45){hurtP(s.dmg);if(s.pois)poisonP(s.pois);if(s.conf)entundar(s.conf);if(s.stn)stunP(s.stn);if(s.posess)possessP(s.posess);s.life=0;burst(s.x,1.1,s.z,5,0xffffff,2,0.3);}
     if(s.life<=0){W.remove(s.m);shots.splice(i,1);}}
   for(let i=drops.length;i--;){const o=drops[i];o.t+=dt;o.g.rotation.y+=dt*(o.kind==='coin'?5:2);o.g.position.y=0.6+Math.sin(T*3+i)*0.12;
