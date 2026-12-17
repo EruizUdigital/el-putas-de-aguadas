@@ -245,7 +245,7 @@ h2{font:400 clamp(24px,7vw,30px)/1.08 Rye,serif;margin:0 0 10px;color:var(--red)
     </ul></details>
     <div class="kick2" style="margin-top:4px">Dificultad</div><div class="dfr" id="dfRow"></div>
     <button class="big" id="bStart">¡Arrancar!</button>
-    <button class="big alt" id="bCont" hidden>Seguir mi partida</button><div id="lvlPick" class="mtool" style="flex-direction:column"></div>
+    <button class="big alt" id="bCont" hidden>Seguir mi partida</button><button class="big alt" id="bPick" hidden style="font-size:.85em;padding:.5em">Elegir otro nivel</button><div id="lvlPick" class="mtool" style="flex-direction:column"></div>
     <button class="big alt" id="bFull">Jugar en horizontal</button>
     <button class="big alt" id="bLogros">Logros y recompensas</button>
     <button class="big alt" id="bCartas">Cartas de personajes</button>
@@ -1608,6 +1608,12 @@ function go(){hideScreens();$('hud').hidden=false;state='play';if(scaleMsg&&!OUT
 function showBook(){state='dlg';hideScreens();$('relK').textContent='Hallazgo';$('relH').textContent=BOOK.t;const box=$('relP');box.textContent='';for(const t of BOOK.p){const p=document.createElement('p');p.textContent=t;box.appendChild(p);}relCb=go;$('relato').hidden=false;$('relato').scrollTop=0;updTecBtn();sfx('lvl');}
 function fillRel(r,perg){$('relato').classList.toggle('perg',!!perg);$('relK').textContent=r.k;$('relH').textContent=r.t;const box=$('relP');box.textContent='';for(const t of r.p){const p=document.createElement('p');p.textContent=t;box.appendChild(p);}$('relato').hidden=false;$('relato').scrollTop=0;state='dlg';}
 function start(i){relCb=showIntro;buildLevel(i);if(i===10)tunjoSpawn(0);P.vozT=12;P.mute=0;calcStats();P.hp=P.max;$('rezoBar').hidden=true;if($('rezoF'))$('rezoF').style.width='0%';if(i===8)P.ben=true;if(i===9)muleMake(true);else if(P.mula&&!P.mula.dead&&P.mulaOn){loadBuiltin(['rupertica_libre']);muleMake(false);}hideScreens();$('hud').hidden=true;P.conf=0;const L=LV[i];if(L.pre){fillRel(L.pre,true);relCb=()=>{fillRel(L.relato);relCb=showIntro;};}else fillRel(L.relato);}
+function startTown(i){buildLevel(i);if(i===10)tunjoSpawn(0);P.vozT=12;P.mute=0;calcStats();P.hp=P.max;P.st=P.stMax;$('rezoBar').hidden=true;
+  if(i===9)muleMake(true);else if(P.mula&&!P.mula.dead&&P.mulaOn){loadBuiltin(['rupertica_libre']);muleMake(false);}
+  bossDead=true;bossE={dead:true,hp:0,max:1,type:'',boss:'',disf:false};wi=waves.length;for(const m of minis)m.done=true;miniGroup=[];buziZ=null;for(const w of waves)if(w&&typeof w==='object'&&'done' in w)w.done=true;
+  for(const e of enemies)if(!e.dead&&!e.npc){e.dead=true;if(e.g)W.remove(e.g);}
+  P.x=0;P.z=bossZ-52;P.face=Math.PI;P.g.rotation.y=Math.PI;P.g.position.set(P.x,0,P.z);camBase.set(P.x,10,P.z+12);inVillage=true;P.town=i;
+  $('boss').hidden=true;go();setTimeout(()=>toast('Volvió al pueblo de «'+LV[i].name+'». Compre, venda y descanse; el camino frente a la iglesia lo lleva al siguiente relato.'),600);}
 function showIntro(){hideScreens();const it=LV[lvl].intro;$('dlgN').textContent=it[0];$('dlgT').textContent=it[1];$('dlg').hidden=false;$('hud').hidden=false;state='dlg';updTecBtn();}
 let endCb=null;
 let endCb2=null;function showEnd(h,t,b,cb,b2,cb2){state='end';$('endH').textContent=h;$('endT').textContent=t;$('bEnd').textContent=b;endCb=cb;endCb2=cb2||null;$('bEnd2').hidden=!b2;if(b2)$('bEnd2').textContent=b2;$('end').hidden=false;}
@@ -1981,9 +1987,9 @@ Object.assign(AI,{
 });
 const SAVEK='putasSave';
 function loadSave(){try{return JSON.parse(localStorage.getItem(SAVEK)||'null');}catch(err){return null;}}
-function saveGame(reach){try{const o=loadSave();const r=Math.min(LV.length-1,Math.max(reach||0,o&&o.reach||0));localStorage.setItem(SAVEK,JSON.stringify({reach:r,P:{lv:P.lv,xp:P.xp,coins:P.coins,bag:P.bag,eq:P.eq,book:P.book,sp:P.sp,sk:P.sk,mat:P.mat,prof:P.prof,farm:P.farm,bonusHP:P.bonusHP||0,bottles:P.bottles,bells:P.bells||0,pieces:P.pieces||0,campPiece:P.campPiece==null?null:P.campPiece,campLvl:P.campLvl==null?null:P.campLvl,ben:!!P.ben,mula:P.mula||null,mulaOn:!!P.mulaOn,macheteOro:!!P.macheteOro,escLeg:!!P.escLeg,logros:P.logros||{},stats:P.stats||{},daily:P.daily||null,cant:P.cant||null,buf:P.buf||null}}));}catch(err){}}
-function applySave(s){resetPlayer();Object.assign(P,s.P);let mx=0;for(const it of P.bag.concat(Object.values(P.eq)))if(it&&it.id>mx)mx=it.id;itemId=Math.max(itemId,mx+1);calcStats();P.hp=P.max;P.st=P.stMax;unlockSkills();}
-function contUI(){const s=loadSave(),b=$('bCont');if(!b)return;b.hidden=!s;if(s)b.textContent='Seguir mi partida (Putas nivel '+s.P.lv+')';}
+function saveGame(reach){try{const o=loadSave();const r=Math.min(LV.length-1,Math.max(reach||0,o&&o.reach||0));localStorage.setItem(SAVEK,JSON.stringify({reach:r,town:P.town!=null?P.town:(o&&o.town!=null?o.town:null),P:{lv:P.lv,xp:P.xp,coins:P.coins,bag:P.bag,eq:P.eq,book:P.book,sp:P.sp,sk:P.sk,mat:P.mat,prof:P.prof,farm:P.farm,bonusHP:P.bonusHP||0,bottles:P.bottles,bells:P.bells||0,pieces:P.pieces||0,campPiece:P.campPiece==null?null:P.campPiece,campLvl:P.campLvl==null?null:P.campLvl,ben:!!P.ben,mula:P.mula||null,mulaOn:!!P.mulaOn,macheteOro:!!P.macheteOro,escLeg:!!P.escLeg,logros:P.logros||{},stats:P.stats||{},daily:P.daily||null,cant:P.cant||null,buf:P.buf||null}}));}catch(err){}}
+function applySave(s){resetPlayer();Object.assign(P,s.P);P.town=s.town!=null?s.town:null;let mx=0;for(const it of P.bag.concat(Object.values(P.eq)))if(it&&it.id>mx)mx=it.id;itemId=Math.max(itemId,mx+1);calcStats();P.hp=P.max;P.st=P.stMax;unlockSkills();}
+function contUI(){const s=loadSave(),b=$('bCont');if(!b)return;b.hidden=!s;if($('bPick'))$('bPick').hidden=!s;if(s)b.textContent=(s.town!=null&&LV[s.town]?'Seguir en el pueblo de «'+LV[s.town].name+'»':'Seguir mi partida')+' (Putas nivel '+s.P.lv+')';}
 /* ================= Capítulo II · Nivel 8: El Chocó ================= */
 function bTunda(){return tintB(bLlorona,0x3a5a2a)();}
 function bRiviel(){const g=new THREE.Group();mk('box',0x3a2414,0.7,0.4,3,0,0.25,0,g);const f=mk('cone',0xff8a1a,0.5,1.4,0.5,0,1.3,0,g);glow(f,0xff5a00);return g;}
@@ -3055,7 +3061,8 @@ $('bFull').addEventListener('click',goFull);$('bFull2').addEventListener('click'
 $('craft').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bCrX'){go();return;}if(b.dataset.r!=null)craft(craftProf,+b.dataset.r);});
 function audioInit(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();musG=AC.createGain();musG.gain.value=0.55;audioFx();}if(AC.resume)AC.resume();}catch(err){}}
 $('bStart').addEventListener('click',()=>{audioInit();resetPlayer();start(0);musicStart();});
-$('bCont').addEventListener('click',()=>{const s=loadSave();if(!s)return;$('lvlPick').innerHTML='<div class="kick2">¿Desde qué nivel sigue?</div>'+LV.slice(0,s.reach+1).map((L,i)=>'<button data-lv="'+i+'">'+L.name+'</button>').join('');});
+$('bCont').addEventListener('click',()=>{const s=loadSave();if(!s)return;if(s.town!=null&&LV[s.town]){audioInit();applySave(s);startTown(s.town);musicStart();return;}$('bPick').click();});
+$('bPick').addEventListener('click',()=>{const s=loadSave();if(!s)return;$('lvlPick').innerHTML='<div class="kick2">¿Desde qué nivel sigue?</div>'+LV.slice(0,s.reach+1).map((L,i)=>'<button data-lv="'+i+'">'+L.name+'</button>').join('');});
 $('lvlPick').addEventListener('click',ev=>{const b=ev.target.closest('button[data-lv]');if(!b)return;const s=loadSave();if(!s)return;audioInit();applySave(s);start(+b.dataset.lv);musicStart();});
 contUI();
 
@@ -3116,7 +3123,7 @@ function update(dt){
   if(buziZ!=null&&P.z<buziZ+6){spawnMini('buziraco',cx(buziZ-10),buziZ-10);buziZ=null;}
   while(wi<waves.length&&P.z<waves[wi][0]){const w=waves[wi++];for(let k=1;k<w.length;k++)spawn(w[k],cx(w[0]-14)+(Math.random()*2-1)*8,w[0]-10-Math.random()*8,Math.random()<0.05+lvl*0.015);}
   if(!bossE&&P.z<bossZ){bossE=spawn(L.boss,0,bossZ-20);bossBuffs();$('bossN').textContent=bossE.boss;$('boss').hidden=false;toast(DEF[L.boss].intro);sfx('boom');shake(0.4);}
-  if(bossDead&&!inVillage&&P.z<bossZ-44){inVillage=true;toast('Llegó al pueblo. Hable con el tendero pa’ comprar y vender, y siga el camino frente a la iglesia.');}
+  if(bossDead&&!inVillage&&P.z<bossZ-44){inVillage=true;P.town=lvl;saveGame(lvl);toast('Llegó al pueblo. Hable con el tendero pa’ comprar y vender, y siga el camino frente a la iglesia.');}
   for(const e of enemies){if(e.dead)continue;e.t+=dt;
     const dx=P.x-e.x,dz=P.z-e.z,d=Math.hypot(dx,dz)||0.001,ux=dx/d,uz=dz/d;
     e.x+=e.kx*dt;e.z+=e.kz*dt;const f=Math.pow(0.02,dt);e.kx*=f;e.kz*=f;e.cd-=dt;
