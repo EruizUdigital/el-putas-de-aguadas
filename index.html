@@ -262,7 +262,7 @@ h2{font:400 clamp(24px,7vw,30px)/1.08 Rye,serif;margin:0 0 10px;color:var(--red)
   <div class="card pieza"><div class="kick">El arma ancestral</div><div class="pzGlow"><div class="pzIcon"></div></div><h2 id="piezaN"></h2><p id="piezaT"></p><button class="big" id="bPieza">¡La guardo!</button></div>
 </div>
 <div id="flash"></div>
-<div id="yt" hidden><div class="yth"><b>Rocola · YouTube</b><button id="ytX" aria-label="Cerrar">✕</button></div><div id="ytF"></div><div class="yti"><input id="ytIn" placeholder="Enlace de YouTube (video o lista)"><button id="ytOk">Usar</button></div></div>
+<div id="yt" hidden><div class="yth"><b>Rocola · YouTube</b><button id="ytX" aria-label="Cerrar">✕</button></div><div id="ytF"></div><div class="yti"><input id="ytIn" placeholder="Enlace de YouTube (video o lista)"><button id="ytOk">Usar</button></div><div id="ytBar"><button id="ytHide">Ocultar y seguir jugando</button><button id="ytStop">Apagar</button></div></div><button id="ytMini" hidden>♪ YouTube</button>
 <div id="charla" class="scr" hidden>
   <div class="card charla">
     <div class="who2" id="chN"></div>
@@ -370,7 +370,7 @@ details.howto{background:#0000000d;border-radius:10px;padding:4px 10px;margin:6p
 .dia{background:#fff3d0;border:3px solid #6a4a1a;border-radius:12px;padding:8px;margin-bottom:8px;color:#241405}.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:6px 0}.dias span{font-size:11px;font-weight:800;text-align:center;background:#e8cf98;border-radius:8px;padding:4px 1px;opacity:.75}.dias span small{display:block;font-size:9px;font-weight:600}.dias span.ok{background:#3fbf55;color:#fff;opacity:1}.dias span.hoy{background:#ffd23a;opacity:1;outline:3px solid #241405}
 .lgrid{display:flex;flex-direction:column;gap:7px;margin:8px 0}.logro{display:flex;gap:8px;align-items:center;border-radius:12px;border:3px solid #8a7a5a;background:#efe6cf;padding:7px 9px;color:#5a4a32;opacity:.8}.logro.listo{border-color:#c9a020;background:linear-gradient(160deg,#fff3c0,#ffd96a);color:#241405;opacity:1}.logro.hecho{border-color:#3a8a4a;background:#e2f2dc;color:#241405;opacity:1}.logro .lt{flex:1;display:flex;flex-direction:column;gap:1px}.logro b{font-size:15px}.logro small{font-size:12px}.logro em{font-size:12px;font-style:normal;font-weight:800;color:#6a4a1a}.lbar{height:7px;border-radius:5px;background:#d6c7a0;overflow:hidden;margin-top:3px}.lbar i{display:block;height:100%;background:#3fbf55}.lclaim{border:0;border-radius:10px;background:#f7c600;color:#241405;font-weight:900;padding:10px 12px;box-shadow:0 3px 0 #6a4a1a}.lok{font-size:12px;font-weight:800;color:#3a8a4a}
 #bPause.dot::after{content:'';position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#ff3a2a;border:2px solid #fff}
-#jgC,#bjC{position:relative!important;inset:auto!important;height:auto!important;z-index:auto!important;display:block;margin:0 auto}#yt{position:fixed;left:8px;bottom:8px;z-index:6;width:268px;background:#2a1a0f;border:3px solid #ffd23a;border-radius:14px;padding:6px;color:#fff}.yth{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:4px}.yth button{background:none;border:0;color:#fff;font-size:18px;min-width:36px;min-height:32px}#ytF{width:252px;height:210px;background:#000;border-radius:8px;overflow:hidden;font-size:13px}#ytF iframe{width:100%;height:100%;border:0}#ytF p{padding:12px;margin:0}.yti{display:flex;gap:4px;margin-top:5px}.yti input{flex:1;font-size:16px;min-width:0;border-radius:8px;border:0;padding:6px}.yti button{background:#ffd23a;border:0;border-radius:8px;font-weight:900;padding:0 10px}
+#jgC,#bjC{position:relative!important;inset:auto!important;height:auto!important;z-index:auto!important;display:block;margin:0 auto}#yt{position:fixed;left:8px;bottom:8px;z-index:6;width:268px;background:#2a1a0f;border:3px solid #ffd23a;border-radius:14px;padding:6px;color:#fff}#yt.mini{left:-400px;bottom:-400px;opacity:0.01;pointer-events:none}#ytMini{position:fixed;left:8px;top:96px;z-index:6;background:#2a1a0f;color:#ffd23a;border:2px solid #ffd23a;border-radius:20px;padding:4px 10px;font-weight:700;font-size:13px}#ytBar{display:flex;gap:6px;margin-top:6px}#ytBar button{flex:1;padding:6px;border-radius:9px;border:0;font-weight:700}.yth{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:4px}.yth button{background:none;border:0;color:#fff;font-size:18px;min-width:36px;min-height:32px}#ytF{width:252px;height:210px;background:#000;border-radius:8px;overflow:hidden;font-size:13px}#ytF iframe{width:100%;height:100%;border:0}#ytF p{padding:12px;margin:0}.yti{display:flex;gap:4px;margin-top:5px}.yti input{flex:1;font-size:16px;min-width:0;border-radius:8px;border:0;padding:6px}.yti button{background:#ffd23a;border:0;border-radius:8px;font-weight:900;padding:0 10px}
 .charla{max-width:480px}#chT{white-space:pre-line;font-size:15.5px;line-height:1.4}#chO .big{margin-top:7px;font-size:15px}
 .jgc{max-width:360px;text-align:center}#jgC{width:100%;max-width:320px;background:#2a1a0f;border-radius:12px;touch-action:none}#jgS{font-weight:900;margin-top:6px;color:#241405}#jgM{min-height:22px;font-weight:800;color:#8a2a1a}
 #baile{background:linear-gradient(#0000 40%,#000c);justify-content:flex-end}.bjw{width:min(100%,360px);text-align:center;color:#fff}#bjS{font:900 18px Nunito,sans-serif}#bjM{font-weight:800;min-height:22px;color:#ffd23a}#bjC{width:100%;max-width:300px}
@@ -473,6 +473,7 @@ details.howto{background:#0000000d;border-radius:10px;padding:4px 10px;margin:6p
     <button class="big alt" id="bChars2">Personajes (modelos 3D)</button>
     <button class="big alt" id="bMus">Música: sí</button>
     <button class="big alt" id="bMyMus">Poner mi música</button>
+    <button class="big alt" id="bYT">Música de YouTube en el juego</button>
     <input type="file" id="fMus" accept="audio/*" hidden>
     <button class="big alt" id="bDif">Dificultad: Normal</button>
     <button class="big alt" id="bQual">Gráficos: altos</button>
@@ -1586,7 +1587,7 @@ function musTick(){if(!AC||AC.state!=='running')return;audioFx();const si=musOve
       else{str(m1,t,0.17,true,-0.28,d*0.95);str(m2,t+0.006,0.12,true,0.05,d*0.95);}}
     if(boss&&e8===0)tambora(t,0.3);
     mNext+=spe;mBeat++;}}
-function musicStart(){if(!AC||!musOn||userMus||musTimer)return;mNext=AC.currentTime+0.1;musTimer=setInterval(musTick,100);}
+function musicStart(){if(!AC||!musOn||userMus||musTimer||(typeof ytOn!=='undefined'&&ytOn))return;mNext=AC.currentTime+0.1;musTimer=setInterval(musTick,100);}
 function musicStop(){clearInterval(musTimer);musTimer=null;}
 function musLabel(){$('bMus').textContent='Música: '+(musOn?'sí':'no');$('bMyMus').textContent=userMus?'Quitar mi música':'Poner mi música (del celular)';}
 musLabel();
@@ -2791,7 +2792,7 @@ function buildCantina(){const g=new THREE.Group();g.position.set(0,0,CZ);g.userD
 let cVillage=null;
 function enterCantina(){const c=CNT();c.visit++;P.mode='cantina';P.x=0;P.z=CZ+17;P.face=Math.PI;camBase.set(0,12,CZ+30);if(MU&&MU.g)MU.g.visible=false;
   setTimeout(()=>toast('La Fonda El Resbalón: hable con la gente, juegue rana, dardos y tejo, y ponga música en la rocola.'),300);sfx('ok');}
-function leaveCantina(){if(!$('yt').hidden)ytClose();P.mode='pueblo';P.x=5.5;P.z=bossZ-50-27;musOver=null;mNext=0;if(DANCE)endDance(true);toast('De vuelta en el pueblo');}
+function leaveCantina(){if(ytOn)ytHide();else if(!$('yt').hidden)ytClose();P.mode='pueblo';P.x=5.5;P.z=bossZ-50-27;musOver=null;mNext=0;if(DANCE)endDance(true);toast('De vuelta en el pueblo');}
 // diálogo con opciones
 function talkUI(name,text,opts){CNdlg=opts;state='menu';hideScreens();$('charla').hidden=false;$('chN').textContent=name;$('chT').textContent=text;
   $('chO').innerHTML=opts.map((o,i)=>'<button class="big'+(o[2]?' alt':'')+'" data-co="'+i+'">'+o[0]+'</button>').join('');}
@@ -2841,7 +2842,7 @@ function talkCheo(msg){const c=CNT();const o=Object.keys(TRAGOS).map(k=>[TRAGOS[
 // la rocola
 const S_PAS=SONGS.push({bpm:126,meter:3,prog:['Am','Am','Dm','Dm','E7','E7','Am','Am','Dm','Dm','Am','Am','E7','E7','Am','Am']})-1,S_BAM=SONGS.push({bpm:150,meter:3,prog:['D','D','G','G','A7','A7','D','D','D','D','G','G','A7','A7','D','D']})-1,S_PAR=SONGS.push({bpm:176,meter:2,prog:['G','G','C','C','D7','D7','G','G','G','G','C','C','D7','D7','G','G']})-1;
 const ROCOLA=[['Guasca del arriero',0],['Pasillo del despecho',S_PAS],['Bambuco fiestero',S_BAM],['Parranda paisa',S_PAR],['Vals guasca de los Llanos',3]];
-function openRocola(){const o=ROCOLA.map(([n,i])=>[n+(musOver===i?' ♪':''),()=>{musOver=i;mNext=0;if(!musOn){musOn=true;musLabel();}if(userMus){userMus=false;au.pause();}musicStart();toast('La rocola suena: '+n);sfx('coin');openRocola();}]);
+function openRocola(){const o=ROCOLA.map(([n,i])=>[n+(musOver===i?' ♪':''),()=>{musOver=i;mNext=0;if(!musOn){musOn=true;musLabel();}if(userMus){userMus=false;au.pause();}if(ytOn)ytClose();musicStart();toast('La rocola suena: '+n);sfx('coin');openRocola();}]);
   o.push(['▶ Música de YouTube',()=>{talkEnd();ytOpen();}]);
   o.push(['Poner mi música (del celular)',()=>{talkEnd();$('fMus').click();},1]);
   o.push([musOn?'Apagar la rocola':'Prender la rocola',()=>{musOn=!musOn;if(musOn)musicStart();else{musicStop();au.pause();}musLabel();openRocola();},1]);
@@ -2853,9 +2854,14 @@ const ytId=u=>{u=String(u||'');let m=u.match(/[?&]list=([\w-]+)/);if(m)return {l
 function ytList(){try{return localStorage.getItem('putasYT')||YT_DEF;}catch(err){return YT_DEF;}}
 function ytOpen(){if(IN_CLAUDE){talkUI('La rocola','La música de YouTube funciona en la versión del juego instalada desde GitHub o Google Play. Aquí, dentro de claude.ai, no se permite poner videos de otras páginas.',[['Entendido',openRocola]]);return;}
   $('yt').hidden=false;const id=ytId(ytList());$('ytIn').value=ytList()||'';if(id)ytPlay(id);else{$('ytF').innerHTML='<p>Pegue el enlace de un video o de una lista de YouTube y toque Usar.</p>';}}
-function ytPlay(id){musicStop();try{au.pause();}catch(err){}const src=id.l?'videoseries?list='+encodeURIComponent(id.l)+'&':encodeURIComponent(id.v)+'?loop=1&playlist='+encodeURIComponent(id.v)+'&';$('ytF').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+src+'autoplay=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen title="Rocola de YouTube"></iframe>';}
-function ytClose(){$('yt').hidden=true;$('ytF').innerHTML='';if(musOn&&!userMus)musicStart();}
-$('ytX').addEventListener('click',ytClose);
+function ytPlay(id){ytOn=true;musicStop();try{au.pause();}catch(err){}const src=id.l?'videoseries?list='+encodeURIComponent(id.l)+'&':encodeURIComponent(id.v)+'?loop=1&playlist='+encodeURIComponent(id.v)+'&';$('ytF').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+src+'autoplay=1&playsinline=1" allow="autoplay; encrypted-media" allowfullscreen title="Rocola de YouTube"></iframe>';}
+let ytOn=false;
+function ytClose(){$('yt').hidden=true;$('yt').classList.remove('mini');$('ytMini').hidden=true;$('ytF').innerHTML='';ytOn=false;if(musOn&&!userMus)musicStart();}
+function ytHide(){if(!ytOn){$('yt').hidden=true;return;}$('yt').classList.add('mini');$('ytMini').hidden=false;}
+function ytShow(){$('yt').hidden=false;$('yt').classList.remove('mini');$('ytMini').hidden=true;}
+$('ytHide').addEventListener('click',ytHide);$('ytStop').addEventListener('click',ytClose);$('ytMini').addEventListener('click',ytShow);
+$('bYT').addEventListener('click',()=>{if(ytOn){ytShow();return;}ytOpen();});
+$('ytX').addEventListener('click',()=>{if(ytOn)ytHide();else ytClose();});
 $('ytOk').addEventListener('click',()=>{const v=$('ytIn').value.trim(),id=ytId(v);if(!id){toast('Ese enlace no parece de YouTube. Copie el enlace del video o de la lista desde «Compartir».');return;}try{localStorage.setItem('putasYT',v);}catch(err){}ytPlay(id);});
 /* ----- duelos a peinilla ----- */
 for(const id in HOM){const h=HOM[id];DEF['duelo_'+id]={hp:120,spd:3.6*h.dif,r:0.6,b:bTendero,xp:0,coin:[0,0],boss:h.nm,mini:true,ai:'duelo'};BUILTIN[h.key]='models/'+h.key+'.json';}
