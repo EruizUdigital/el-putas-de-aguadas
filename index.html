@@ -3223,6 +3223,6 @@ requestAnimationFrame(loop);
 
 
 </script>
-<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(typeof state==='undefined'||state!=='play')location.reload();else toast('Hay una versión nueva del juego: ciérrelo y ábralo otra vez para verla.');});});</script>
 </body>
 </html>
